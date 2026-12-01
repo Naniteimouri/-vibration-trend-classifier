@@ -99,10 +99,10 @@ alone; see README.md.
   score would not make a win likely; the final is 10 hidden cases,
   10 points each, ties broken by smaller compressed code, then earlier
   entry.
-- `main.py` / `main.min.py` are the retuned versions; `main.min.py`
-  (12,907 bytes, gzip 3,722) produces byte-identical outputs to
-  `main.py` (19,628 bytes, gzip 6,500) on all 56 synthetic cases and
-  all 8 dev cases.
+- `main.py` is the retuned version (19,628 bytes, gzip 6,500), scored
+  on all 56 synthetic cases and all 8 dev cases as recorded above.
+  (An earlier minified copy, `main.min.py`, was removed from the repo:
+  a minified file risks the bounty's source-only intake check.)
 
 ## Current status
 

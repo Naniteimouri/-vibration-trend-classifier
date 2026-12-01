@@ -15,9 +15,6 @@ dev examples from the bounty kit (see `DEV_TEST.md`, 8/8 pass).
   (default `/input`), writes `*.out` with one JSON line
   `{"label": ..., "onset_time": number|null}` to `MAKEFUN_OUTPUT_DIR`
   (default `/output`), same stem.
-- `main.min.py` — minified copy of `main.py` (comments/docstring removed
-  via `ast.unparse`); verified to produce byte-identical outputs on all
-  56 synthetic cases and all 8 dev cases.
 - `gen_tests.py` — synthetic generator (deterministic, seed 20261201).
   Builds 56 cases in `cases/` (`*.in` + `expected.json` with the known
   label and the true-onset bracketing interval).
@@ -187,14 +184,13 @@ Extra checks:
 | file | bytes | gzip -9 |
 |---|---|---|
 | `main.py` | 19,628 | 6,500 |
-| `main.min.py` | 12,907 | 3,722 |
 
-`main.min.py` produces identical outputs to `main.py` on all 56 synthetic
-cases and all 8 dev cases. The retune grew the code (15,330 → 19,628
+The retune grew the code (15,330 → 19,628
 bytes for `main.py`); the extra logic bought dev 5/8 → 8/8 and synthetic
 label 54/56 → 56/56. Further manual minification (shorter identifiers)
 was deliberately not done: it risks breaking correctness for a small
-extra saving.
+extra saving, and a minified file in the repo would risk the bounty
+intake's source-only check.
 
 ## Limitations / biggest hidden-test risks
 
