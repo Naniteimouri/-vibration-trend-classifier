@@ -143,10 +143,7 @@ def classify(t, v):
                 post_span = ct[-1] - ct[i] if i < nc else 0.0
                 rec = cy[j:]
                 rec_ok = len(rec) >= 5 and median(rec) < base + thr_small
-                gap_before = ct[i] - ct[i - 1] if i > 0 else 0.0
-                decaying = run <= 3 and cy[i] >= cy[j - 1]
-                transient = gap_before > max(7.0, 4.0 * med_gap) and decaying
-                if pre_n >= 6 and pre_span >= 10.0 and (post_n >= 7) and (post_span >= 14.0) and rec_ok and (not transient):
+                if pre_n >= 6 and pre_span >= 10.0 and (post_n >= 7) and (post_span >= 14.0) and rec_ok:
                     second = False
                     k = j
                     while k < nc:

@@ -187,12 +187,8 @@ def classify(t, v):
                 # recovery: >=5 readings after the block at baseline
                 rec = cy[j:]
                 rec_ok = len(rec) >= 5 and median(rec) < base + thr_small
-                # restart transient: block right after a long gap, short & decaying
-                gap_before = (ct[i] - ct[i - 1]) if i > 0 else 0.0
-                decaying = run <= 3 and cy[i] >= cy[j - 1]
-                transient = gap_before > max(7.0, 4.0 * med_gap) and decaying
                 if (pre_n >= 6 and pre_span >= 10.0 and post_n >= 7
-                        and post_span >= 14.0 and rec_ok and not transient):
+                        and post_span >= 14.0 and rec_ok):
                     # only one such block: a second elevated block = recurring levels.
                     # A second block counts only if it is spike-like itself
                     # (same run / median / count bar): a few noisy readings

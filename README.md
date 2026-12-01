@@ -44,8 +44,8 @@ multiplicative, so log ratios are scale-free.
    readings are kept.
    Gap rule: a low cluster separated from the main body by a log gap
    (> 0.35), small vs the median (cluster max <= 0.5 × median), with at
-   least 4 readings and 8% of the series, and interleaved in time with
-   the main body (many time-adjacent crossings), is floor even when it
+   least 4 readings and 8% of the series (and at most half the series),
+   and interleaved in time with the main body (many time-adjacent crossings), is floor even when it
    straddles the base threshold. A pre-step level fails the interleaving
    test (it is one contiguous time block), so it is never eaten. This
    fixes dev-7, whose floor readings (~0.07) sit right on the base
@@ -59,6 +59,9 @@ multiplicative, so log ratios are scale-free.
    by > 1.0 from the median of up to 3 readings on each side. The window
    median stays at baseline even for two adjacent glitches. Glitch values
    are removed for level fitting; their timestamps stay in the active set.
+   If fewer than 15 clean readings remain after glitch removal, the
+   series is `insufficient_data` (the pre/post confirmation counts in
+   §5–§6 need clean readings).
 4. **Noise scale.** Robust σ from successive log-differences (MAD/√2),
    clipped to [0.03, 0.30]. Two elevation thresholds:
    `thr = max(0.18, 2.6σ)` for change gates (small real steps can be
@@ -72,17 +75,19 @@ multiplicative, so log ratios are scale-free.
    ≥ 6 readings / ≥ 10 days before, ≥ 7 readings / ≥ 14 days after onset,
    ≥ 5 recovery readings back at baseline, no second *spike-like* block
    (a second block must pass the same run/median/count bar; a few noisy
-   readings at the top of the baseline range are not a second spike),
-   and not a restart transient (short decaying block right after a long gap).
+   readings at the top of the baseline range are not a second spike).
+   Short blocks never reach this check: a restart transient is only a
+   few readings long, and the ≥ 4-reading bar already excludes it.
 6. **Single-changepoint search (step vs rise).** Prefix sums give O(1)
    segment SSEs, so all candidate splits are scored in O(n): flat-vs-flat
    (step) and flat-vs-linear (rise), compared with the flat null model by
    BIC. Candidates must satisfy pre ≥ 6 readings / ≥ 10 days and
-   post ≥ 7 readings / ≥ 14 days. Candidates are validated **in BIC
+   post ≥ 7 readings / ≥ 14 days, and must beat the flat null by more
+   than 10 BIC. Candidates are validated **in BIC
    order** and the first one that is a real sustained change wins: a
    single best split can be a drift split (dev-4: a flat+linear fit at
    t=32 beats the real step at t=74 by 3.5 BIC, but its shift is only
-   0.10 log). A candidate passes only if its total shift
+   0.10 log). Only the first 15 candidates by BIC are considered. A candidate passes only if its total shift
    (median of the last 10 post readings − pre median) exceeds `thr`
    and at least 60% of post readings sit above baseline + `thr_small`.
 7. **Rise-onset refinement.** The BIC split for a gradual rise lands
@@ -147,7 +152,7 @@ onset) fixed dev-1, dev-4 and dev-7 without breaking the other five.
 ### Synthetic (my own generator — not the hidden tests)
 
 ```
-cases: 56  total time: 0.08s  mean/case: 0.001s
+cases: 56  total time: 0.10s  mean/case: 0.002s
 label accuracy: 56/56 = 100.0%
 onset within 4d (change cases): 21/24 = 87.5%
 per-label label accuracy:
@@ -170,7 +175,7 @@ Onset failures (all `sustained_rise`, labels correct):
   in the second stage).
 
 Extra checks:
-- 30,000-point pure-noise series (5 seeds): all `no_change`, 0.35 s each
+- 30,000-point pure-noise series (5 seeds): all `no_change`, 0.31–0.35 s each
   (< 1.2 s cap). An earlier version falsely fired `spike_recovery` on a
   3-point noise cluster in a 30k series; the spike bar in §5 was
   tightened to fix it (see Limitations).
@@ -181,11 +186,11 @@ Extra checks:
 
 | file | bytes | gzip -9 |
 |---|---|---|
-| `main.py` | 19,942 | 6,587 |
-| `main.min.py` | 13,129 | 3,788 |
+| `main.py` | 19,628 | 6,500 |
+| `main.min.py` | 12,907 | 3,722 |
 
 `main.min.py` produces identical outputs to `main.py` on all 56 synthetic
-cases and all 8 dev cases. The retune grew the code (15,330 → 19,942
+cases and all 8 dev cases. The retune grew the code (15,330 → 19,628
 bytes for `main.py`); the extra logic bought dev 5/8 → 8/8 and synthetic
 label 54/56 → 56/56. Further manual minification (shorter identifiers)
 was deliberately not done: it risks breaking correctness for a small
@@ -207,10 +212,14 @@ extra saving.
    rules work well. The gap rule (§1) was calibrated on dev-7, where
    the floor/baseline gap is only 0.44 log.
 3. **Drift vs rise.** A slow whole-series drift in a `no_change` case
-   larger than ~0.18 log could be read as a rise. My generator's drift
-   is ≤ 0.08 log; the hidden drift magnitude is unknown. The dev
-   no_change cases (dev-2, dev-5, dev-8) all pass, including one with a
-   0.13-log drift across a long gap.
+   could be read as a rise. Measured on the dev set (linear fit of log
+   values vs time): dev-2 drifts 0.06 log over 90 days, dev-5 0.39 log
+   over 71 days and dev-8 0.54 log over 90 days — all three still pass
+   as `no_change`, because the drift is gradual and the changepoint
+   search finds no sustained split that beats the flat null by the
+   required margin. My generator's drift is ≤ 0.08 log; the hidden
+   drift magnitude is unknown, and a drift concentrated in a short
+   window (rather than spread over the whole series) is the risky shape.
 4. **Spike vs restart transient / recurring levels.** The distinction
    rests on block length, decay, and a long preceding gap; a long
    transient or a spike that sits right after a gap could be confused.
@@ -223,8 +232,8 @@ extra saving.
 6. **Ambiguous cases are excluded by design** (6 post-onset readings,
    or post span 7–14 days): the classifier returns `insufficient_data`
    for an unconfirmed tail change, which is a guess for those cases.
-7. **Win probability is very low if submitted:** 5,065 entries already
-   exist and many score 100 on the dev examples, so a perfect hidden
+7. **Win probability is very low if submitted:** 5,100 entries already
+   exist (live count, 2026-12-01) and many score 100 on the dev examples, so a perfect hidden
    score plus tiny size would be needed.
 
 ## Ambiguous interpretations chosen (brief-literal)
@@ -245,14 +254,18 @@ extra saving.
 ```bash
 python3 gen_tests.py        # rebuild cases/ (56 cases)
 python3 test_main.py --twice
-# dev examples with the kit's own checker (node):
-MAKEFUN_INPUT_DIR=dev-kit/examples/input MAKEFUN_OUTPUT_DIR=./dev-out python3 main.py
+# dev examples with the kit's own checker (node). The kit is NOT in
+# this repo: download it first (see DEV_TEST.md), or use a local copy
+# of examples/ if you have one. With the kit unpacked to <slug>-kit/:
+MAKEFUN_INPUT_DIR=<slug>-kit/examples/input MAKEFUN_OUTPUT_DIR=./dev-out python3 main.py
 for i in 1 2 3 4 5 6 7 8; do
-  node dev-kit/examples/reference/checker/main.ts \
-    dev-kit/examples/input/dev-$i.in \
-    dev-kit/examples/reference/dev-$i.out \
+  node <slug>-kit/examples/reference/checker/main.ts \
+    <slug>-kit/examples/input/dev-$i.in \
+    <slug>-kit/examples/reference/dev-$i.out \
     ./dev-out/dev-$i.out   # exit 0 = pass, 1 = fail
 done
 # single case, harness style:
 MAKEFUN_INPUT_DIR=/path/in MAKEFUN_OUTPUT_DIR=/path/out python3 main.py
+# Note: if MAKEFUN_INPUT_DIR does not exist, main.py exits silently
+# and writes no outputs.
 ```

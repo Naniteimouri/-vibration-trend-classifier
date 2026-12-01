@@ -4,9 +4,11 @@ Scored locally against the kit's public dev inputs with the kit's own
 checker. The kit was downloaded as a guest from the public URL; no
 login was used.
 
-Checked: 2026-12-01 ~09:15 Tehran (05:45 UTC) for the first version
-(5/8); retuned and re-checked 2026-12-01 ~09:40 Tehran (06:10 UTC)
-for this version (8/8), by the local runs described below.
+Checked: 2026-12-01 05:45 UTC for the first version
+(5/8); retuned and re-checked 2026-12-01 06:10 UTC
+for this version (8/8), and re-checked again 2026-12-01 ~06:45 UTC
+after a dead-code cleanup in the spike check (still 8/8), by the
+local runs described below.
 Bounty: "Vibration Trend Classification and Onset Estimation"
 (slug `u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08`,
 $20, 1 place, entries close 2026-12-06 14:00 UTC).
@@ -16,15 +18,18 @@ $20, 1 place, entries close 2026-12-06 14:00 UTC).
 ```bash
 curl -sSL "https://make.fun/c/u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08/kit" -o makefun-kit.tar.gz
 tar xzf makefun-kit.tar.gz   # unpacks to <slug>-kit/, contains examples/ + kit.json
-# or use the small local copy kept in this repo's workspace:
+# or use a small local copy of examples/ kept in the author's workspace
+# (NOT in this repo):
 #   dev-kit/examples/input/dev-N.in
 #   dev-kit/examples/reference/dev-N.out
-#   dev-kit/examples/reference/checker/main.ts   (local only, not pushed)
-MAKEFUN_INPUT_DIR=dev-kit/examples/input MAKEFUN_OUTPUT_DIR=./dev-out python3 main.py
+#   dev-kit/examples/reference/checker/main.ts
+MAKEFUN_INPUT_DIR=<slug>-kit/examples/input MAKEFUN_OUTPUT_DIR=./dev-out python3 main.py
+# (in the author's workspace the same inputs live under dev-kit/
+# instead of <slug>-kit/; either path works)
 # score each case with the pack's own checker (node 22+, no login):
-node dev-kit/examples/reference/checker/main.ts \
-  dev-kit/examples/input/dev-N.in \
-  dev-kit/examples/reference/dev-N.out \
+node <slug>-kit/examples/reference/checker/main.ts \
+  <slug>-kit/examples/input/dev-N.in \
+  <slug>-kit/examples/reference/dev-N.out \
   ./dev-out/dev-N.out   # exit 0 = pass, 1 = fail
 ```
 
@@ -90,13 +95,13 @@ alone; see README.md.
 
 ## What this does NOT change
 
-- Still 5,065 entries, many scoring 100 on dev — even a perfect dev
+- Still 5,100 entries (live count, 2026-12-01), many scoring 100 on dev — even a perfect dev
   score would not make a win likely; the final is 10 hidden cases,
   10 points each, ties broken by smaller compressed code, then earlier
   entry.
 - `main.py` / `main.min.py` are the retuned versions; `main.min.py`
-  (13,129 bytes, gzip 3,788) produces byte-identical outputs to
-  `main.py` (19,942 bytes, gzip 6,587) on all 56 synthetic cases and
+  (12,907 bytes, gzip 3,722) produces byte-identical outputs to
+  `main.py` (19,628 bytes, gzip 6,500) on all 56 synthetic cases and
   all 8 dev cases.
 
 ## Current status
