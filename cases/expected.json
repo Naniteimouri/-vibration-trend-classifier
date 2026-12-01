@@ -1,0 +1,282 @@
+{
+ "insufficient_a-00": {
+  "label": "insufficient_data",
+  "onset_hi": null,
+  "onset_lo": null
+ },
+ "insufficient_a-01": {
+  "label": "insufficient_data",
+  "onset_hi": null,
+  "onset_lo": null
+ },
+ "insufficient_a-02": {
+  "label": "insufficient_data",
+  "onset_hi": null,
+  "onset_lo": null
+ },
+ "insufficient_a-03": {
+  "label": "insufficient_data",
+  "onset_hi": null,
+  "onset_lo": null
+ },
+ "insufficient_a-04": {
+  "label": "insufficient_data",
+  "onset_hi": null,
+  "onset_lo": null
+ },
+ "insufficient_a-05": {
+  "label": "insufficient_data",
+  "onset_hi": null,
+  "onset_lo": null
+ },
+ "insufficient_a-06": {
+  "label": "insufficient_data",
+  "onset_hi": null,
+  "onset_lo": null
+ },
+ "insufficient_a-07": {
+  "label": "insufficient_data",
+  "onset_hi": null,
+  "onset_lo": null
+ },
+ "insufficient_b-00": {
+  "label": "insufficient_data",
+  "onset_hi": null,
+  "onset_lo": null
+ },
+ "insufficient_b-01": {
+  "label": "insufficient_data",
+  "onset_hi": null,
+  "onset_lo": null
+ },
+ "insufficient_b-02": {
+  "label": "insufficient_data",
+  "onset_hi": null,
+  "onset_lo": null
+ },
+ "insufficient_b-03": {
+  "label": "insufficient_data",
+  "onset_hi": null,
+  "onset_lo": null
+ },
+ "insufficient_b-04": {
+  "label": "insufficient_data",
+  "onset_hi": null,
+  "onset_lo": null
+ },
+ "insufficient_b-05": {
+  "label": "insufficient_data",
+  "onset_hi": null,
+  "onset_lo": null
+ },
+ "insufficient_b-06": {
+  "label": "insufficient_data",
+  "onset_hi": null,
+  "onset_lo": null
+ },
+ "insufficient_b-07": {
+  "label": "insufficient_data",
+  "onset_hi": null,
+  "onset_lo": null
+ },
+ "insufficient_c-00": {
+  "label": "insufficient_data",
+  "onset_hi": 60.43186766223396,
+  "onset_lo": 60.07162557567114
+ },
+ "insufficient_c-01": {
+  "label": "insufficient_data",
+  "onset_hi": 61.453803771558036,
+  "onset_lo": 60.49780881654913
+ },
+ "insufficient_c-02": {
+  "label": "insufficient_data",
+  "onset_hi": 86.1551574774123,
+  "onset_lo": 85.81080738740239
+ },
+ "insufficient_c-03": {
+  "label": "insufficient_data",
+  "onset_hi": 87.6596115329671,
+  "onset_lo": 86.8652832139376
+ },
+ "insufficient_c-04": {
+  "label": "insufficient_data",
+  "onset_hi": 60.44644278628351,
+  "onset_lo": 59.64038570556281
+ },
+ "insufficient_c-05": {
+  "label": "insufficient_data",
+  "onset_hi": 70.65598456766295,
+  "onset_lo": 69.78910821124335
+ },
+ "insufficient_c-06": {
+  "label": "insufficient_data",
+  "onset_hi": 60.73793589889299,
+  "onset_lo": 58.67982122763826
+ },
+ "insufficient_c-07": {
+  "label": "insufficient_data",
+  "onset_hi": 65.7823658471378,
+  "onset_lo": 65.20070724550303
+ },
+ "no_change-00": {
+  "label": "no_change",
+  "onset_hi": null,
+  "onset_lo": null
+ },
+ "no_change-01": {
+  "label": "no_change",
+  "onset_hi": null,
+  "onset_lo": null
+ },
+ "no_change-02": {
+  "label": "no_change",
+  "onset_hi": null,
+  "onset_lo": null
+ },
+ "no_change-03": {
+  "label": "no_change",
+  "onset_hi": null,
+  "onset_lo": null
+ },
+ "no_change-04": {
+  "label": "no_change",
+  "onset_hi": null,
+  "onset_lo": null
+ },
+ "no_change-05": {
+  "label": "no_change",
+  "onset_hi": null,
+  "onset_lo": null
+ },
+ "no_change-06": {
+  "label": "no_change",
+  "onset_hi": null,
+  "onset_lo": null
+ },
+ "no_change-07": {
+  "label": "no_change",
+  "onset_hi": null,
+  "onset_lo": null
+ },
+ "spike_recovery-00": {
+  "label": "spike_recovery",
+  "onset_hi": 56.707208673934964,
+  "onset_lo": 55.295437604795225
+ },
+ "spike_recovery-01": {
+  "label": "spike_recovery",
+  "onset_hi": 50.61246242221658,
+  "onset_lo": 49.95261580905943
+ },
+ "spike_recovery-02": {
+  "label": "spike_recovery",
+  "onset_hi": 49.815621692901075,
+  "onset_lo": 47.68552970903543
+ },
+ "spike_recovery-03": {
+  "label": "spike_recovery",
+  "onset_hi": 62.65186251325484,
+  "onset_lo": 61.39774557041834
+ },
+ "spike_recovery-04": {
+  "label": "spike_recovery",
+  "onset_hi": 43.41716103550498,
+  "onset_lo": 41.96676356557257
+ },
+ "spike_recovery-05": {
+  "label": "spike_recovery",
+  "onset_hi": 63.51270604376045,
+  "onset_lo": 62.197572007329946
+ },
+ "spike_recovery-06": {
+  "label": "spike_recovery",
+  "onset_hi": 58.58326286007835,
+  "onset_lo": 49.02877390387152
+ },
+ "spike_recovery-07": {
+  "label": "spike_recovery",
+  "onset_hi": 39.20361427406866,
+  "onset_lo": 38.36809054453415
+ },
+ "step_stable-00": {
+  "label": "step_stable",
+  "onset_hi": 48.21870166905866,
+  "onset_lo": 46.8668144143854
+ },
+ "step_stable-01": {
+  "label": "step_stable",
+  "onset_hi": 36.081647829269286,
+  "onset_lo": 35.013936824179815
+ },
+ "step_stable-02": {
+  "label": "step_stable",
+  "onset_hi": 45.811220339799796,
+  "onset_lo": 45.45377796218461
+ },
+ "step_stable-03": {
+  "label": "step_stable",
+  "onset_hi": 36.63610928853673,
+  "onset_lo": 34.839379682581175
+ },
+ "step_stable-04": {
+  "label": "step_stable",
+  "onset_hi": 53.99163244312234,
+  "onset_lo": 52.3906306576354
+ },
+ "step_stable-05": {
+  "label": "step_stable",
+  "onset_hi": 42.244986924890846,
+  "onset_lo": 41.374483959792954
+ },
+ "step_stable-06": {
+  "label": "step_stable",
+  "onset_hi": 35.68881805069489,
+  "onset_lo": 34.388177846396964
+ },
+ "step_stable-07": {
+  "label": "step_stable",
+  "onset_hi": 32.41141738141887,
+  "onset_lo": 31.12632398735165
+ },
+ "sustained_rise-00": {
+  "label": "sustained_rise",
+  "onset_hi": 60.49718255776329,
+  "onset_lo": 58.78761848961257
+ },
+ "sustained_rise-01": {
+  "label": "sustained_rise",
+  "onset_hi": 33.44696009149301,
+  "onset_lo": 32.912247965801754
+ },
+ "sustained_rise-02": {
+  "label": "sustained_rise",
+  "onset_hi": 38.32257303201403,
+  "onset_lo": 37.16639862920821
+ },
+ "sustained_rise-03": {
+  "label": "sustained_rise",
+  "onset_hi": 43.00124971310103,
+  "onset_lo": 42.177962468543576
+ },
+ "sustained_rise-04": {
+  "label": "sustained_rise",
+  "onset_hi": 48.979259904187515,
+  "onset_lo": 48.16437520157363
+ },
+ "sustained_rise-05": {
+  "label": "sustained_rise",
+  "onset_hi": 44.35902120979105,
+  "onset_lo": 34.90348203489725
+ },
+ "sustained_rise-06": {
+  "label": "sustained_rise",
+  "onset_hi": 28.420537656989577,
+  "onset_lo": 27.42854518165763
+ },
+ "sustained_rise-07": {
+  "label": "sustained_rise",
+  "onset_hi": 60.01582277899625,
+  "onset_lo": 59.491653564655714
+ }
+}
