@@ -1,14 +1,8 @@
-# Dev-test results — practice entry vs the real public dev examples
+# Dev-test results — classifier vs the real public dev examples
 
-> **PRACTICE ONLY — NOT SUBMITTED to make.fun.** No make.fun account,
-> wallet, login, API key, or reward claim was used. The kit below was
-> downloaded as a guest from the public URL; the classifier was run
-> locally against the kit's public dev inputs and scored with the kit's
-> own checker. The code **was** pushed to a public GitHub repository
-> at the user's request (`Naniteimouri/-vibration-trend-classifier`,
-> commit `745361863a5c8d204cc8c591858edbc71d3d7a56`) — that push held
-> the first version (dev 5/8). The retuned version recorded here
-> (dev 8/8) has not been pushed yet; it is staged locally for review.
+Scored locally against the kit's public dev inputs with the kit's own
+checker. The kit was downloaded as a guest from the public URL; no
+login was used.
 
 Checked: 2026-12-01 ~09:15 Tehran (05:45 UTC) for the first version
 (5/8); retuned and re-checked 2026-12-01 ~09:40 Tehran (06:10 UTC)
@@ -96,9 +90,6 @@ alone; see README.md.
 
 ## What this does NOT change
 
-- Still practice-only, never submitted; nothing about the sanctions /
-  payout warning changes (make.fun screens withdrawals; a prize for
-  Bardia in Iran would very likely be blocked at claim).
 - Still 5,065 entries, many scoring 100 on dev — even a perfect dev
   score would not make a win likely; the final is 10 hidden cases,
   10 points each, ties broken by smaller compressed code, then earlier
@@ -108,13 +99,8 @@ alone; see README.md.
   `main.py` (19,942 bytes, gzip 6,587) on all 56 synthetic cases and
   all 8 dev cases.
 
-## Suggested next step (needs Bardia's say-so)
+## Current status
 
-The retuned version is staged locally for review and has not been
-pushed yet. If Bardia wants it on GitHub, push `main.py`,
-`main.min.py`, `gen_tests.py`, `test_main.py`, `README.md`,
-`DEV_TEST.md` and `cases/` (63 files in total: the previous 62 plus
-this file) to
-`Naniteimouri/-vibration-trend-classifier`, excluding `dev-kit/`,
-`dev-out/`, `.test_in/` and `.test_out/`. Only then would it be worth
-discussing any real entry, and only via Bardia's own account.
+The retuned version recorded here is the current version in this
+repository. Any real entry would use this code as-is, via the
+account owner's own make.fun account.

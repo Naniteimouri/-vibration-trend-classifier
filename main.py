@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Practice-only vibration classifier. Stdlib only, deterministic.
+"""Vibration trend classifier. Stdlib only, deterministic.
 Reads *.in (one JSON line {"timestamps": [...], "values": [...]}) from
 MAKEFUN_INPUT_DIR (default /input), writes *.out with one JSON line
 {"label": ..., "onset_time": number|null} to MAKEFUN_OUTPUT_DIR.

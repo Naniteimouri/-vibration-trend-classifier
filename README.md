@@ -1,20 +1,11 @@
-# Vibration Trend Classification — Practice Entry (PRACTICE ONLY)
+# Vibration Trend Classification and Onset Estimation
 
-> **PRACTICE ONLY — NOT SUBMITTED to make.fun. No make.fun account,
-> wallet, login, API call, or reward claim was used or attempted.**
-> This is a local practice build for the make.fun bounty
-> "Vibration Trend Classification and Onset Estimation"
-> (slug `u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08`,
-> $20, 1 place, entries close 2026-12-06T14:00:00Z).
-> It was built from the bounty rules and retuned against the 8 public
-> dev examples from the bounty kit (see `DEV_TEST.md`).
->
-> The code **was** pushed to a public GitHub repository at the user's
-> request: `Naniteimouri/-vibration-trend-classifier`
-> (commit `745361863a5c8d204cc8c591858edbc71d3d7a56`, 62 files, pushed
-> 2026-12-01). That push contained the first version (dev 5/8). The
-> retuned version in this directory (dev 8/8) has **not** been pushed
-> yet; it is staged here for review first.
+A classifier for irregularly sampled vibration series, built for the
+make.fun bounty "Vibration Trend Classification and Onset Estimation"
+(slug `u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08`,
+$20, 1 place, entries close 2026-12-06T14:00:00Z).
+It was built from the bounty rules and retuned against the 8 public
+dev examples from the bounty kit (see `DEV_TEST.md`, 8/8 pass).
 
 ## Files
 
@@ -234,8 +225,7 @@ extra saving.
    for an unconfirmed tail change, which is a guess for those cases.
 7. **Win probability is very low if submitted:** 5,065 entries already
    exist and many score 100 on the dev examples, so a perfect hidden
-   score plus tiny size would be needed — and this entry is practice-only
-   and was never submitted.
+   score plus tiny size would be needed.
 
 ## Ambiguous interpretations chosen (brief-literal)
 

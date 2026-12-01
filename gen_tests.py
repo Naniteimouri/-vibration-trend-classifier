@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synthetic generator for the vibration bounty (practice only).
+"""Synthetic generator for the vibration bounty.
 Builds cases for all 5 labels, from the brief's rules. Deterministic.
 Writes cases/<stem>.in and cases/expected.json
 (stem -> {"label": ..., "onset_lo": float|None, "onset_hi": float|None}).
